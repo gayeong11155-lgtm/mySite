@@ -72,6 +72,12 @@ export default {
     if (request.method === 'GET' && path === '/') {
       return new Response(assets.home, { headers: htmlHeaders });
     }
+    if (request.method === 'GET' && path === '/study') {
+      return new Response(assets.study, { headers: htmlHeaders });
+    }
+    if (request.method === 'GET' && path === '/study-client.js') {
+      return new Response(assets.studyClient, { headers: { ...privateHeaders, 'Content-Type': 'text/javascript; charset=utf-8' } });
+    }
     if (request.method === 'GET' && path === '/assets/comedy-stage.png') {
       const bytes = Uint8Array.from(atob(assets.stage), (character) => character.charCodeAt(0));
       return new Response(bytes, { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=3600' } });

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>자격증 학습 관리 | (주)깔깔이</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #110e10;
+      --panel: #1e1619;
+      --line: #564149;
+      --text: #f5eee4;
+      --muted: #d0bdc0;
+      --accent: #ff6a75;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 system-ui, sans-serif; }
+    main, header > div { width: min(70rem, 100% - 2rem); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); }
+    header > div { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; padding-block: 1rem; }
+    a { color: var(--text); text-underline-offset: .25em; }
+    header a:first-child { font-weight: 850; }
+    main { padding-block: 2.5rem 4rem; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.15; letter-spacing: -.06em; }
+    h2 { font-size: 1.35rem; }
+    h3 { font-size: 1.1rem; overflow-wrap: anywhere; }
+    p, .meta { color: var(--muted); }
+    .heading { margin-bottom: 1.5rem; }
+    .heading p { margin-top: .5rem; }
+    .grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1rem; align-items: start; }
+    .panel { min-width: 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--line); border-radius: .75rem; background: var(--panel); }
+    .panel h2 { margin-bottom: .7rem; }
+    .progress { color: var(--accent); font-size: clamp(2rem, 7vw, 3.5rem); font-weight: 880; line-height: 1.1; }
+    progress { width: 100%; height: .85rem; margin-block: .75rem; accent-color: var(--accent); }
+    .section { margin-top: 1rem; }
+    label { display: block; font-weight: 700; margin-top: .7rem; }
+    input, button { font: inherit; }
+    input { width: 100%; min-width: 0; margin-top: .3rem; padding: .55rem .65rem; border-radius: .35rem; border: 1px solid #866c76; background: var(--bg); color: var(--text); }
+    button { padding: .45rem .8rem; border: 1px solid transparent; border-radius: .35rem; background: var(--accent); color: var(--bg); cursor: pointer; font-weight: 750; }
+    button.secondary { color: var(--text); background: transparent; border-color: #866c76; }
+    button:hover { filter: brightness(1.15); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
+    .reviews, .records, .questions { padding: 0; margin: 0; list-style: none; }
+    .reviews li, .questions li { display: flex; align-items: center; justify-content: space-between; gap: .7rem; padding-block: .6rem; border-top: 1px solid var(--line); }
+    .records > li { padding-block: .9rem; border-top: 1px solid var(--line); }
+    .record-head { display: flex; align-items: start; justify-content: space-between; gap: .7rem; }
+    .questions { margin-top: .55rem; }
+    .status { margin-top: 1rem; color: var(--accent); }
+    .status:empty { margin: 0; }
+    @media (max-width: 42rem) { .grid { grid-template-columns: 1fr; } }
+  </style>
+  <script src="/study-client.js" defer></script>
+</head>
+<body>
+  <header><div><a href="/">(주)깔깔이</a><a href="/contact">문의</a></div></header>
+  <main>
+    <div class="heading">
+      <h1>자격증 학습 관리</h1>
+      <p>4주 안에 기출문제 3회분을 풀고 오답을 복습하세요.</p>
+    </div>
+    <div class="grid">
+      <section class="panel" aria-labelledby="progress-title">
+        <h2 id="progress-title">완료한 기출 회차</h2>
+        <p class="progress" id="progress-count">0 / 3회</p>
+        <progress id="progress-bar" value="0" max="3" aria-labelledby="progress-title"></progress>
+        <p id="goal-summary">목표를 등록해 주세요.</p>
+      </section>
+      <section class="panel" aria-labelledby="review-title">
+        <h2 id="review-title">오늘 복습할 문제</h2>
+        <p id="review-empty">오늘 복습할 문제가 없습니다.</p>
+        <ul class="reviews" id="reviews"></ul>
+      </section>
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <div class="grid section">
+      <section class="panel" aria-labelledby="goal-title">
+        <h2 id="goal-title">학습 목표</h2>
+        <form id="goal-form">
+          <label for="goal-name">자격증 또는 목표 이름</label>
+          <input id="goal-name" maxlength="100" required>
+          <label for="goal-start">시작일</label>
+          <input id="goal-start" type="date" required>
+          <div class="actions"><button type="submit">목표 저장</button></div>
+        </form>
+        <p class="meta">기록은 현재 브라우저에 저장됩니다.</p>
+      </section>
+      <section class="panel" aria-labelledby="entry-title">
+        <h2 id="entry-title">기출 풀이 기록</h2>
+        <form id="entry-form">
+          <label for="study-date">학습 날짜</label>
+          <input id="study-date" type="date" required>
+          <label for="round">기출 회차</label>
+          <input id="round" maxlength="100" placeholder="예: 2025년 2회" required>
+          <label for="wrong">틀린 문제 번호</label>
+          <input id="wrong" placeholder="예: 2, 7, 15" aria-describedby="wrong-help">
+          <p id="wrong-help" class="meta">쉼표로 구분하세요. 오답이 없으면 비워 두세요.</p>
+          <label for="review-date">복습 예정일</label>
+          <input id="review-date" type="date">
+          <div class="actions">
+            <button id="save-entry" type="submit">기록 추가</button>
+            <button id="cancel-edit" type="button" class="secondary" hidden>수정 취소</button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <section class="panel section" aria-labelledby="records-title">
+      <h2 id="records-title">저장한 풀이 기록</h2>
+      <p id="records-empty">아직 저장한 기록이 없습니다.</p>
+      <ul class="records" id="records"></ul>
+    </section>
+  </main>
+</body>
+</html>
