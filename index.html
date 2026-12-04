@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f5">
-  <meta name="description" content="금융권 취업을 준비하는 은가영의 포트폴리오. 금융 현장 경험, 핵심 역량과 2027년 성장 계획을 소개합니다.">
+  <meta name="description" content="금융권 취업을 준비하는 은가영의 포트폴리오. 관심 있는 금융 분야와 앞으로의 성장 목표를 소개합니다.">
   <title>은가영 | 금융 커리어 포트폴리오</title>
   <style>
     :root {
@@ -107,21 +107,12 @@
     }
     .about { border-top: 1px solid var(--line); }
     .about .wrap { display: grid; grid-template-columns: minmax(0, .55fr) minmax(0, 1.45fr); gap: 1rem 3rem; }
-    .intro { max-width: 48rem; margin-bottom: 1.25rem; font-size: 1.13rem; }
-    .credentials { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; margin: 0; list-style: none; }
-    .credentials li {
-      padding: .3rem .8rem;
-      border-radius: 999px;
-      background: var(--card);
-      color: var(--ink);
-      font-size: .9rem;
-      font-weight: 550;
-    }
-    .experience { background: var(--surface); }
-    .timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
-    .timeline article { border-radius: .75rem; background: var(--card); padding: clamp(1.2rem, 3vw, 2rem); }
+    .intro { max-width: 48rem; font-size: 1.13rem; }
+    .growth { background: var(--surface); }
+    .goal-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .goal-cards article { border-radius: .75rem; background: var(--card); padding: clamp(1.2rem, 3vw, 2rem); }
     h3 { color: var(--ink); font-size: 1.2rem; line-height: 1.4; font-weight: 650; }
-    .meta { margin: .45rem 0 1rem; color: var(--muted); font-size: .9rem; font-weight: 550; }
+    .goal-cards h3 { margin-bottom: .65rem; }
     .vision-grid {
       display: grid;
       grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
@@ -153,10 +144,10 @@
     .contact h2 { margin-bottom: .35rem; font-size: clamp(1.7rem, 3vw, 2.25rem); }
     footer { padding-block: 1rem; background: var(--dark); color: var(--on-dark); }
     @media (max-width: 63rem) {
-      .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .goal-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 48rem) {
-      .hero .wrap, .about .wrap, .vision-grid, .timeline { grid-template-columns: 1fr; }
+      .hero .wrap, .about .wrap, .vision-grid, .goal-cards { grid-template-columns: 1fr; }
     }
     @media (max-width: 38rem) {
       .wrap { width: calc(100% - 2rem); }
@@ -170,7 +161,7 @@
       <a class="brand" href="#top">은가영</a>
       <nav aria-label="주 메뉴">
         <a href="#about">소개</a>
-        <a href="#experience">경험</a>
+        <a href="#growth">성장 목표</a>
         <a href="#vision">2027 비전</a>
         <a href="/study">학습 관리</a>
         <a href="/contact">문의</a>
@@ -185,7 +176,7 @@
           <h1 id="hero-title">낯선 금융은 쉽게, <span>맡은 일은 정확하게.</span></h1>
           <p class="hero-copy">은행·정책금융·금융사무 분야에서 고객에게 이해하기 쉬운 금융서비스를 제공하고 싶습니다.</p>
           <div class="actions">
-            <a class="button" href="#experience">금융 경험 보기</a>
+            <a class="button" href="#growth">성장 목표 보기</a>
             <a class="button secondary" href="#vision">2027 성장 계획</a>
           </div>
         </div>
@@ -199,34 +190,24 @@
     <section id="about" class="about">
       <div class="wrap">
         <h2 class="section-title">소개</h2>
-        <div>
-          <p class="intro">경영학을 전공하고 금융권 취업을 준비하고 있습니다. 한국주택금융공사와 IBK기업은행에서 우수 인턴으로 선정됐습니다. 고객 상담과 금융사무 경험을 바탕으로, 기업금융과 리스크관리까지 전문성을 넓히고 싶습니다.</p>
-          <ul class="credentials" aria-label="자격 및 어학">
-            <li>투자자산운용사</li>
-            <li>ADsP</li>
-            <li>TOEIC Speaking 150점(IH)</li>
-          </ul>
-        </div>
+        <p class="intro">어려운 금융 정보도 누구나 이해하고 활용할 수 있도록 돕는 일을 하고 싶습니다. 소비자가 선택에 필요한 정보를 쉽게 찾고, 자신에게 맞는 결정을 내릴 수 있도록 설명하는 방법에 관심이 있습니다.</p>
       </div>
     </section>
-    <section id="experience" class="experience">
+    <section id="growth" class="growth">
       <div class="wrap">
-        <h2 class="section-title">주요 경험</h2>
-        <div class="timeline">
+        <h2 class="section-title">앞으로의 성장 목표</h2>
+        <div class="goal-cards">
           <article>
-            <h3>부산벤처기업협회</h3>
-            <p class="meta">일경험 인턴 · 2026년 11월 시작</p>
-            <p>벤처기업을 지원하는 기관에서 일경험 인턴으로 현장을 경험하고 있습니다.</p>
+            <h3>금융을 쉽게 설명하기</h3>
+            <p>금융 용어를 일상 속 예시로 풀어 쓰고, 상품을 비교할 때 꼭 알아야 할 조건을 한눈에 볼 수 있게 정리하겠습니다.</p>
           </article>
           <article>
-            <h3>한국주택금융공사</h3>
-            <p class="meta">우수 인턴 · 2024.08 ~ 2025.02</p>
-            <p>고령 고객에게 주택연금 용어를 쉬운 말로 풀어 설명하고 신청을 도왔습니다. 일평균 약 100건의 공시가격을 교차 검증했습니다.</p>
+            <h3>근거를 확인하는 습관 들이기</h3>
+            <p>금융 뉴스와 기업의 공개 자료를 읽고, 숫자의 출처와 맥락을 확인하며 제 판단을 짧은 글로 정리하겠습니다.</p>
           </article>
           <article>
-            <h3>IBK기업은행</h3>
-            <p class="meta">우수 인턴 · 2024.07 ~ 2024.08</p>
-            <p>고객의 디지털 금융 이용을 지원했습니다. 통장 이월 검인 누락을 계기로 체크리스트와 업무일지를 만들어 입력과 확인 절차를 점검했습니다.</p>
+            <h3>데이터로 반복 업무 개선하기</h3>
+            <p>공개 자료로 엑셀과 데이터 분석을 연습하고, 반복되는 작업을 줄이면서 결과를 검증할 수 있는 방법을 찾아보겠습니다.</p>
           </article>
         </div>
       </div>
@@ -237,8 +218,8 @@
           <h2 class="section-title">2027 비전</h2>
           <p>2027년 12월까지 금융기관 최종합격 1건을 목표로, 금융 전문성과 고객 상담 역량을 키우겠습니다.</p>
           <dl class="goals">
-            <div><dt>금융 전문성</dt><dd>6월까지 금융시사 분석 24건과 기업분석 6건을 정리하고, 매월 모의필기 2회에 응시합니다.</dd></div>
-            <div><dt>실무와 디지털 역량</dt><dd>6월까지 고객 상담 사례 4건을 정리하고, 엑셀·AI 활용 프로젝트 1건을 완성합니다.</dd></div>
+            <div><dt>금융 전문성</dt><dd>꾸준히 금융시사와 기업분석을 기록하고, 이를 바탕으로 금융시장을 보는 시야를 넓히겠습니다.</dd></div>
+            <div><dt>실무와 디지털 역량</dt><dd>고객 상담 사례를 연습하고, 엑셀과 AI를 활용한 업무 개선 결과물을 만들겠습니다.</dd></div>
           </dl>
         </div>
         <figure>
