@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>어서오세요</title>
+  <title>(주)깔깔이 | 회사 소개</title>
+  <meta name="description" content="(주)깔깔이의 주사업분야는 배꼽빠지게 웃기입니다.">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     body {
@@ -12,19 +13,37 @@
       display: grid;
       place-items: center;
       padding: 1.25rem;
-      background: #edf4ff;
-      color: #142543;
+      background: #fff4d5;
+      color: #2c2134;
       font: 1rem/1.6 system-ui, sans-serif;
     }
     main {
-      width: min(100%, 28rem);
+      width: min(100%, 56rem);
+      display: grid;
+      gap: clamp(1.5rem, 5vw, 3rem);
+      align-items: start;
       padding: clamp(1.5rem, 6vw, 3rem);
-      border: 1px solid #d3e0f5;
+      border: 1px solid #e9d8ad;
       border-radius: 1.5rem;
       background: #fff;
-      box-shadow: 0 1rem 3rem #1e458b18;
+      box-shadow: 0 1rem 3rem #4d2a1818;
     }
-    h1 { margin: 0 0 1.5rem; font-size: clamp(1.75rem, 6vw, 2.5rem); }
+    @media (min-width: 48rem) {
+      main { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); }
+    }
+    h1 { margin: 0 0 1.25rem; font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; }
+    h2 { margin: 0 0 1rem; font-size: 1.25rem; }
+    dl { margin: 0; }
+    dl div + div { margin-top: .875rem; }
+    dt { font-size: .875rem; font-weight: 700; color: #60476d; }
+    dd { margin: .125rem 0 0; overflow-wrap: anywhere; }
+    .business { font-size: clamp(1.25rem, 4vw, 1.75rem); font-weight: 750; }
+    a { color: #62329b; text-underline-offset: .2em; }
+    .welcome {
+      padding: clamp(1rem, 3vw, 1.5rem);
+      border-radius: 1rem;
+      background: #f5edff;
+    }
     label { display: block; margin-bottom: .375rem; font-weight: 600; }
     input, button {
       width: 100%;
@@ -36,26 +55,45 @@
     button {
       margin-top: .75rem;
       border: 1px solid transparent;
-      background: #204fb2;
+      background: #62329b;
       color: white;
       font-weight: 700;
       cursor: pointer;
     }
-    button:hover { background: #173e92; }
-    :focus-visible { outline: 3px solid #3977df; outline-offset: 3px; }
+    button:hover { background: #4b217d; }
+    :focus-visible { outline: 3px solid #62329b; outline-offset: 3px; }
     #greeting { margin: 1.25rem 0 0; overflow-wrap: anywhere; font-weight: 700; }
     #greeting:empty { margin: 0; }
   </style>
 </head>
 <body>
   <main>
-    <h1>어서오세요</h1>
-    <form id="welcome-form">
-      <label for="name">이름</label>
-      <input id="name" autocomplete="name" required>
-      <button type="submit">인사 받기</button>
-    </form>
-    <p id="greeting" role="status"></p>
+    <section aria-labelledby="company-title">
+      <h1 id="company-title">(주)깔깔이</h1>
+      <dl>
+        <div>
+          <dt>주사업분야</dt>
+          <dd class="business">배꼽빠지게 웃기</dd>
+        </div>
+        <div>
+          <dt>대표자</dt>
+          <dd>은가영</dd>
+        </div>
+        <div>
+          <dt>이메일</dt>
+          <dd><a href="mailto:eungayeong@naver.com">eungayeong@naver.com</a></dd>
+        </div>
+      </dl>
+    </section>
+    <section class="welcome" aria-labelledby="welcome-title">
+      <h2 id="welcome-title">어서오세요</h2>
+      <form id="welcome-form">
+        <label for="name">이름</label>
+        <input id="name" autocomplete="name" required>
+        <button type="submit">인사 받기</button>
+      </form>
+      <p id="greeting" role="status"></p>
+    </section>
   </main>
   <script>
     const form = document.querySelector('#welcome-form');
