@@ -3,138 +3,137 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#110e10">
-  <meta name="description" content="배꼽빠지게 웃기는 코미디 엔터테인먼트, (주)깔깔이.">
-  <title>(주)깔깔이 | 코미디 엔터테인먼트</title>
+  <meta name="theme-color" content="#10233f">
+  <meta name="description" content="금융권 취업을 준비하는 은가영의 포트폴리오. 금융 현장 경험, 핵심 역량과 2027년 성장 계획을 소개합니다.">
+  <title>은가영 | 금융 커리어 포트폴리오</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #110e10;
-      --paper: #f5eee4;
-      --muted: #c1b3b5;
-      --red: #ff434e;
-      --line: #49373b;
+      color-scheme: light;
+      --navy: #10233f;
+      --ink: #142947;
+      --muted: #485d76;
+      --blue: #164fc0;
+      --teal: #006e63;
+      --line: #d2dfec;
+      --surface: #f2f7fc;
+      --white: #fff;
     }
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--paper);
-      font: 1rem/1.65 system-ui, "Malgun Gothic", sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      font: 1rem/1.7 system-ui, "Malgun Gothic", sans-serif;
+      word-break: keep-all;
     }
-    a { color: inherit; text-underline-offset: .25em; }
-    a:hover { color: var(--red); }
-    :focus-visible { outline: 2px solid var(--red); outline-offset: 5px; }
-    .wrap { width: min(100% - 3rem, 76rem); margin-inline: auto; }
-    .header { border-bottom: 1px solid var(--line); }
-    .header .wrap, .footer .wrap {
+    a { color: inherit; text-underline-offset: .22em; }
+    a:hover { color: var(--blue); }
+    :focus-visible { outline: 3px solid #20729c; outline-offset: 4px; }
+    h1, h2, h3, p, figure { margin: 0; }
+    img { display: block; max-width: 100%; height: auto; }
+    .wrap { width: min(74rem, 100% - 3rem); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); }
+    header .wrap, footer .wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      min-height: 4.75rem;
+      gap: .8rem 1.5rem;
+      padding-block: .85rem;
     }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: .7rem;
-      font-size: clamp(1.05rem, 3vw, 1.35rem);
-      font-weight: 900;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .brand-mark {
+    .brand { font-size: 1.3rem; font-weight: 850; text-decoration: none; white-space: nowrap; }
+    nav { display: flex; flex-wrap: wrap; gap: .35rem clamp(.75rem, 2.5vw, 1.6rem); }
+    nav a { padding-block: .3rem; font-weight: 650; text-decoration: none; white-space: nowrap; }
+    .hero { background: var(--navy); color: var(--white); }
+    .hero .wrap {
       display: grid;
-      place-items: center;
-      width: 1.9rem;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: var(--red);
-      color: var(--bg);
-      line-height: 1;
-    }
-    nav { display: flex; gap: clamp(.7rem, 4vw, 2.25rem); }
-    nav a { font-size: .9rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
-    .hero {
-      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
       align-items: center;
-      min-height: 36rem;
-      min-height: clamp(35rem, 76svh, 54rem);
-      background: linear-gradient(90deg, #110e10 1%, #110e10b5 39%, #110e1008 74%),
-        url("assets/comedy-stage.png") center 55% / cover no-repeat;
-      border-bottom: 1px solid var(--line);
+      gap: clamp(1.5rem, 5vw, 4.5rem);
+      padding-block: clamp(3rem, 8vw, 7rem);
     }
-    .hero .wrap { padding-block: 5rem; }
-    .eyebrow {
-      margin: 0 0 1rem;
-      color: var(--red);
-      font-size: .875rem;
-      font-weight: 800;
-      letter-spacing: .16em;
-    }
-    h1, h2, p { margin-top: 0; }
+    .role { color: #9fdacb; font-weight: 800; }
     h1 {
-      margin-bottom: 1.5rem;
-      font-size: clamp(3.15rem, 8.5vw, 8rem);
-      font-weight: 950;
-      line-height: 1.02;
-      letter-spacing: -.085em;
+      margin: .2rem 0 .75rem;
+      font-size: clamp(3.7rem, 9vw, 7rem);
+      line-height: 1;
+      letter-spacing: -.09em;
     }
-    h1 span { color: var(--red); }
-    .hero-copy { margin-bottom: 2rem; font-size: clamp(1.1rem, 2.4vw, 1.45rem); }
+    .hero-copy { max-width: 27rem; color: #dce8f6; font-size: clamp(1.12rem, 2.3vw, 1.42rem); }
+    .hero figure {
+      overflow: hidden;
+      border: 1px solid #7d98b3;
+      border-radius: .75rem;
+      background: var(--white);
+      box-shadow: 0 1rem 3rem #07142670;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.6rem; }
     .button {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      min-height: 3.25rem;
-      padding: .65rem 1.35rem;
+      min-height: 2.85rem;
+      padding: .5rem .95rem;
       border: 1px solid transparent;
-      border-radius: .25rem;
-      background: var(--red);
-      color: var(--bg);
-      font: inherit;
-      font-weight: 850;
+      border-radius: .35rem;
+      background: #a8e3d5;
+      color: var(--navy);
+      font-weight: 780;
       text-decoration: none;
-      cursor: pointer;
     }
-    .button:hover { background: var(--paper); color: var(--bg); }
-    .details {
-      padding-block: clamp(3.5rem, 9vw, 8rem);
+    .button:hover { background: #e0faf3; color: var(--navy); }
+    .button.secondary { background: transparent; border-color: #829abb; color: var(--white); }
+    .button.secondary:hover { background: #273e5e; }
+    section { padding-block: clamp(2.75rem, 7vw, 5.75rem); }
+    section.hero { padding-block: 0; }
+    .section-title {
+      margin-bottom: 1.25rem;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -.055em;
     }
-    h2 {
-      margin-bottom: 1.4rem;
-      font-size: clamp(1.7rem, 4vw, 3rem);
-      line-height: 1.2;
-      letter-spacing: -.045em;
+    .intro { max-width: 54rem; margin-bottom: 1.35rem; font-size: 1.13rem; }
+    .credentials { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; list-style: none; }
+    .credentials li {
+      padding: .3rem .75rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--surface);
+      font-size: .93rem;
+      font-weight: 700;
     }
-    dl { max-width: 42rem; margin: 0; }
-    dl div {
-      display: grid;
-      grid-template-columns: 5.5rem minmax(0, 1fr);
-      gap: 1rem;
-      padding: .95rem 0;
-      border-top: 1px solid var(--line);
+    .experience { background: var(--surface); border-block: 1px solid var(--line); }
+    .timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .timeline article { border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: .6rem; background: var(--white); padding: clamp(1rem, 3vw, 1.5rem); }
+    h3 { font-size: 1.2rem; line-height: 1.4; letter-spacing: -.025em; }
+    .meta { margin: .35rem 0 .8rem; color: var(--teal); font-size: .93rem; font-weight: 750; }
+    .timeline article > p:last-child, .vision p, .goals dd { color: var(--muted); }
+    .vision-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: start; gap: clamp(1.5rem, 5vw, 3.75rem); }
+    .goals { margin: 1.25rem 0 0; }
+    .goals div { padding-block: .7rem; border-top: 1px solid var(--line); }
+    .goals dt { margin-bottom: .15rem; font-weight: 850; }
+    .goals dd { margin: 0; }
+    .vision figure { border: 1px solid var(--line); border-radius: .65rem; overflow: hidden; }
+    footer { border-top: 1px solid var(--line); background: var(--surface); }
+    footer .wrap { flex-wrap: wrap; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: .65rem 1.2rem; overflow-wrap: anywhere; }
+    @media (max-width: 52rem) {
+      .hero .wrap, .vision-grid { grid-template-columns: 1fr; }
+      .timeline { grid-template-columns: 1fr; }
     }
-    dt { color: var(--muted); }
-    dd { margin: 0; overflow-wrap: anywhere; }
-    .footer { border-top: 1px solid var(--line); color: var(--muted); }
-    .footer .wrap { flex-wrap: wrap; padding-block: 1rem; }
-    @media (max-width: 43rem) {
+    @media (max-width: 38rem) {
       .wrap { width: calc(100% - 2rem); }
-      .hero {
-        background-image: linear-gradient(90deg, #110e10e8, #110e103d),
-          url("assets/comedy-stage.png");
-        background-position: 63% center;
-      }
+      header .wrap { align-items: flex-start; flex-direction: column; gap: .15rem; }
+      nav a { font-size: .92rem; }
     }
   </style>
 </head>
 <body>
-  <header class="header" id="top">
+  <header id="top">
     <div class="wrap">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">ㅋ</span>(주)깔깔이</a>
+      <a class="brand" href="#top">은가영</a>
       <nav aria-label="주 메뉴">
-        <a href="#company">회사 소개</a>
+        <a href="#about">소개</a>
+        <a href="#experience">경험</a>
+        <a href="#vision">2027 비전</a>
         <a href="/study">학습 관리</a>
         <a href="/contact">문의</a>
       </nav>
@@ -143,28 +142,79 @@
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
-        <p class="eyebrow" lang="en">COMEDY ENTERTAINMENT</p>
-        <h1 id="hero-title">배꼽 빠지게<br><span>웃겨드립니다.</span></h1>
-        <p class="hero-copy">코미디 엔터테인먼트, (주)깔깔이</p>
-        <a class="button" href="/contact">CEO와 채팅</a>
+        <div>
+          <p class="role">은행 · 정책금융 · 금융사무</p>
+          <h1 id="hero-title">은가영</h1>
+          <p class="hero-copy">고객에게 낯선 금융을 쉽게 설명하고, 정확한 업무 처리로 신뢰를 쌓는 금융인이 되고자 합니다.</p>
+          <div class="actions">
+            <a class="button" href="#experience">금융 경험 보기</a>
+            <a class="button secondary" href="#vision">2027 성장 계획</a>
+          </div>
+        </div>
+        <figure>
+          <img src="/assets/finance-brand.webp" width="1671" height="941"
+            alt="은가영의 핵심 강점은 고객 눈높이 소통, 정확성과 책임감, 문제 해결과 업무 개선입니다."
+            fetchpriority="high">
+        </figure>
       </div>
     </section>
-    <div class="details wrap">
-      <section id="company" aria-labelledby="company-title">
-        <h2 id="company-title">회사 소개</h2>
-        <dl>
-          <div><dt>회사명</dt><dd>(주)깔깔이</dd></div>
-          <div><dt>주사업분야</dt><dd>배꼽빠지게 웃기</dd></div>
-          <div><dt>대표자</dt><dd>은가영</dd></div>
-          <div><dt>이메일</dt><dd><a href="mailto:eungayeong@naver.com">eungayeong@naver.com</a></dd></div>
-        </dl>
-      </section>
-    </div>
+    <section id="about">
+      <div class="wrap">
+        <h2 class="section-title">소개</h2>
+        <p class="intro">경영학을 전공하고 금융권 취업을 준비하고 있습니다. 한국주택금융공사와 IBK기업은행에서 우수 인턴으로 선정됐습니다. 고객 상담과 금융사무 경험을 바탕으로, 기업금융과 리스크관리까지 전문성을 넓히고 싶습니다.</p>
+        <ul class="credentials" aria-label="자격 및 어학">
+          <li>투자자산운용사</li>
+          <li>ADsP</li>
+          <li>TOEIC Speaking 150점(IH)</li>
+        </ul>
+      </div>
+    </section>
+    <section id="experience" class="experience">
+      <div class="wrap">
+        <h2 class="section-title">주요 경험</h2>
+        <div class="timeline">
+          <article>
+            <h3>부산벤처기업협회</h3>
+            <p class="meta">일경험 인턴 · 2026년 11월 시작</p>
+            <p>벤처기업을 지원하는 기관에서 일경험 인턴으로 현장을 경험하고 있습니다.</p>
+          </article>
+          <article>
+            <h3>한국주택금융공사</h3>
+            <p class="meta">우수 인턴 · 2024.08 ~ 2025.02</p>
+            <p>고령 고객에게 주택연금 용어를 쉬운 말로 풀어 설명하고 신청을 도왔습니다. 일평균 약 100건의 공시가격을 교차 검증했습니다.</p>
+          </article>
+          <article>
+            <h3>IBK기업은행</h3>
+            <p class="meta">우수 인턴 · 2024.07 ~ 2024.08</p>
+            <p>고객의 디지털 금융 이용을 지원했습니다. 통장 이월 검인 누락을 계기로 체크리스트와 업무일지를 만들어 입력과 확인 절차를 점검했습니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="vision" class="vision">
+      <div class="wrap vision-grid">
+        <div>
+          <h2 class="section-title">2027 비전</h2>
+          <p>2027년 12월까지 금융기관 최종합격 1건을 목표로, 금융 전문성과 고객 상담 역량을 키우겠습니다.</p>
+          <dl class="goals">
+            <div><dt>금융 전문성</dt><dd>6월까지 금융시사 분석 24건과 기업분석 6건을 정리하고, 매월 모의필기 2회에 응시합니다.</dd></div>
+            <div><dt>실무와 디지털 역량</dt><dd>6월까지 고객 상담 사례 4건을 정리하고, 엑셀·AI 활용 프로젝트 1건을 완성합니다.</dd></div>
+          </dl>
+        </div>
+        <figure>
+          <img src="/assets/finance-vision-2027.webp" width="1671" height="941" loading="lazy"
+            alt="2027년 금융기관 최종합격을 목표로 금융 전문성과 고객상담, 엑셀·AI 활용 역량을 키우는 비전 보드">
+        </figure>
+      </div>
+    </section>
   </main>
-  <footer class="footer">
+  <footer>
     <div class="wrap">
-      <span>© (주)깔깔이</span>
-      <a href="/ceo">CEO 로그인</a>
+      <span>© 은가영</span>
+      <div class="footer-links">
+        <a href="mailto:eungayeong@naver.com">eungayeong@naver.com</a>
+        <a href="/ceo">채팅 관리</a>
+      </div>
     </div>
   </footer>
 </body>

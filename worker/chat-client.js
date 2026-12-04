@@ -10,7 +10,7 @@ let refreshing = false;
 let sending = false;
 
 if (isCeo) {
-  document.title = 'CEO 채팅 관리 | (주)깔깔이';
+  document.title = 'CEO 채팅 관리 | 은가영';
   document.querySelector('#title').textContent = 'CEO 채팅 관리';
   document.querySelector('#intro').textContent = '방문자 대화를 선택해 답장을 보내세요.';
   document.querySelector('#threads').hidden = false;
@@ -55,7 +55,7 @@ async function refresh() {
       const item = document.createElement('li');
       const author = document.createElement('strong');
       const body = document.createElement('div');
-      author.textContent = message.sender === 'ceo' ? 'CEO' : isCeo ? '방문자' : '나';
+      author.textContent = message.sender === 'ceo' ? '은가영' : isCeo ? '방문자' : '나';
       body.textContent = message.body;
       item.classList.toggle('mine', message.sender === (isCeo ? 'ceo' : 'visitor'));
       item.append(author, body);

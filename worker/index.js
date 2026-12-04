@@ -10,7 +10,7 @@ function signInPage(path) {
   const title = path === '/ceo' ? 'CEO 채팅 관리' : '문의';
   const intro = path === '/ceo'
     ? '사이트 소유자 계정으로 로그인해 방문자에게 답장하세요.'
-    : 'CEO에게 메시지를 보내려면 ChatGPT 계정으로 로그인해 주세요.';
+    : '은가영에게 메시지를 보내려면 ChatGPT 계정으로 로그인해 주세요.';
   const body = '<h1>' + title + '</h1><p>' + intro +
     '</p><a target="_top" href="' + signIn + '">ChatGPT 계정으로 로그인</a>';
   const page = assets.chat.replace(/<script[^>]*><\/script>/, '')
@@ -78,9 +78,9 @@ export default {
     if (request.method === 'GET' && path === '/study-client.js') {
       return new Response(assets.studyClient, { headers: { ...privateHeaders, 'Content-Type': 'text/javascript; charset=utf-8' } });
     }
-    if (request.method === 'GET' && path === '/assets/comedy-stage.png') {
-      const bytes = Uint8Array.from(atob(assets.stage), (character) => character.charCodeAt(0));
-      return new Response(bytes, { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=3600' } });
+    if (request.method === 'GET' && Object.hasOwn(assets.images, path)) {
+      const bytes = Uint8Array.from(atob(assets.images[path]), (character) => character.charCodeAt(0));
+      return new Response(bytes, { headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=3600' } });
     }
     if (request.method === 'GET' && path === '/chat-client.js') {
       return new Response(assets.client, { headers: { ...privateHeaders, 'Content-Type': 'text/javascript; charset=utf-8' } });
