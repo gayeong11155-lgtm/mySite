@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>채팅 | (주)깔깔이</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #110e10; color: #f5eee4; font: 1rem/1.6 system-ui,sans-serif; }
+    main { width: min(100% - 2rem, 50rem); margin: 2rem auto; }
+    a { color: #ff7b83; }
+    h1 { margin-bottom: .5rem; }
+    p { margin-top: 0; }
+    label { display: block; margin-top: .5rem; }
+    select, textarea, button { font: inherit; }
+    select, textarea { width: 100%; padding: .65rem; border: 1px solid #816d73; border-radius: .25rem; background: #1c1518; }
+    textarea { resize: vertical; }
+    button { margin-top: .5rem; padding: .6rem 1.2rem; border: 0; border-radius: .25rem; background: #ff434e; color: #110e10; font-weight: 800; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: default; }
+    #messages { overflow: auto; min-height: 12rem; max-height: 50vh; padding: 1rem; list-style: none; border: 1px solid #49373b; }
+    #messages li { width: fit-content; max-width: 90%; margin-bottom: .6rem; padding: .45rem .8rem; border-radius: .5rem; background: #322329; }
+    #messages li.mine { margin-left: auto; background: #672932; }
+    #messages li div { white-space: pre-wrap; overflow-wrap: anywhere; }
+    #messages li strong { font-size: .875rem; }
+    #status { color: #ff9ba1; margin-top: .5rem; }
+    :focus-visible { outline: 2px solid #ff7b83; outline-offset: 3px; }
+  </style>
+  <script src="/chat-client.js" defer></script>
+</head>
+<body>
+  <main>
+    <a href="/">&larr; (주)깔깔이</a>
+    <h1 id="title">문의</h1>
+    <p id="intro">CEO에게 메시지를 보내고 이곳에서 답장을 확인하세요.</p>
+    <div id="threads" hidden>
+      <label for="visitor">방문자 대화</label>
+      <select id="visitor"><option value="">대화를 선택해 주세요</option></select>
+    </div>
+    <ol id="messages" aria-label="채팅 메시지" aria-live="polite"></ol>
+    <form id="composer">
+      <label for="body">메시지</label>
+      <textarea id="body" name="body" rows="3" maxlength="1000" required></textarea>
+      <button id="send" type="submit">보내기</button>
+    </form>
+    <p id="status" role="status"></p>
+  </main>
+</body>
+</html>
