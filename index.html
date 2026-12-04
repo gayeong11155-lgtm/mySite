@@ -3,98 +3,207 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>(주)깔깔이 | 회사 소개</title>
-  <meta name="description" content="(주)깔깔이의 주사업분야는 배꼽빠지게 웃기입니다.">
+  <meta name="theme-color" content="#110e10">
+  <meta name="description" content="배꼽빠지게 웃기는 코미디 엔터테인먼트, (주)깔깔이.">
+  <title>(주)깔깔이 | 코미디 엔터테인먼트</title>
   <style>
+    :root {
+      color-scheme: dark;
+      --bg: #110e10;
+      --paper: #f5eee4;
+      --muted: #c1b3b5;
+      --red: #ff434e;
+      --line: #49373b;
+    }
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      min-height: 100vh;
+      background: var(--bg);
+      color: var(--paper);
+      font: 1rem/1.65 system-ui, "Malgun Gothic", sans-serif;
+    }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:hover { color: var(--red); }
+    :focus-visible { outline: 2px solid var(--red); outline-offset: 5px; }
+    .wrap { width: min(100% - 3rem, 76rem); margin-inline: auto; }
+    .header { border-bottom: 1px solid var(--line); }
+    .header .wrap, .footer .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 4.75rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      font-size: clamp(1.05rem, 3vw, 1.35rem);
+      font-weight: 900;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand-mark {
       display: grid;
       place-items: center;
-      padding: 1.25rem;
-      background: #fff4d5;
-      color: #2c2134;
-      font: 1rem/1.6 system-ui, sans-serif;
+      width: 1.9rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--red);
+      color: var(--bg);
+      line-height: 1;
     }
-    main {
-      width: min(100%, 56rem);
+    nav { display: flex; gap: clamp(.7rem, 4vw, 2.25rem); }
+    nav a { font-size: .9rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .hero {
       display: grid;
-      gap: clamp(1.5rem, 5vw, 3rem);
-      align-items: start;
-      padding: clamp(1.5rem, 6vw, 3rem);
-      border: 1px solid #e9d8ad;
-      border-radius: 1.5rem;
-      background: #fff;
-      box-shadow: 0 1rem 3rem #4d2a1818;
+      align-items: center;
+      min-height: 36rem;
+      min-height: clamp(35rem, 76svh, 54rem);
+      background: linear-gradient(90deg, #110e10 1%, #110e10b5 39%, #110e1008 74%),
+        url("assets/comedy-stage.png") center 55% / cover no-repeat;
+      border-bottom: 1px solid var(--line);
     }
-    @media (min-width: 48rem) {
-      main { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); }
+    .hero .wrap { padding-block: 5rem; }
+    .eyebrow {
+      margin: 0 0 1rem;
+      color: var(--red);
+      font-size: .875rem;
+      font-weight: 800;
+      letter-spacing: .16em;
     }
-    h1 { margin: 0 0 1.25rem; font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; }
-    h2 { margin: 0 0 1rem; font-size: 1.25rem; }
-    dl { margin: 0; }
-    dl div + div { margin-top: .875rem; }
-    dt { font-size: .875rem; font-weight: 700; color: #60476d; }
-    dd { margin: .125rem 0 0; overflow-wrap: anywhere; }
-    .business { font-size: clamp(1.25rem, 4vw, 1.75rem); font-weight: 750; }
-    a { color: #62329b; text-underline-offset: .2em; }
-    .welcome {
-      padding: clamp(1rem, 3vw, 1.5rem);
-      border-radius: 1rem;
-      background: #f5edff;
+    h1, h2, p { margin-top: 0; }
+    h1 {
+      margin-bottom: 1.5rem;
+      font-size: clamp(3.15rem, 8.5vw, 8rem);
+      font-weight: 950;
+      line-height: 1.02;
+      letter-spacing: -.085em;
     }
-    label { display: block; margin-bottom: .375rem; font-weight: 600; }
-    input, button {
-      width: 100%;
-      padding: .75rem 1rem;
-      border-radius: .625rem;
-      font: inherit;
-    }
-    input { border: 1px solid #7888a1; color: inherit; }
-    button {
-      margin-top: .75rem;
+    h1 span { color: var(--red); }
+    .hero-copy { margin-bottom: 2rem; font-size: clamp(1.1rem, 2.4vw, 1.45rem); }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3.25rem;
+      padding: .65rem 1.35rem;
       border: 1px solid transparent;
-      background: #62329b;
-      color: white;
-      font-weight: 700;
+      border-radius: .25rem;
+      background: var(--red);
+      color: var(--bg);
+      font: inherit;
+      font-weight: 850;
+      text-decoration: none;
       cursor: pointer;
     }
-    button:hover { background: #4b217d; }
-    :focus-visible { outline: 3px solid #62329b; outline-offset: 3px; }
-    #greeting { margin: 1.25rem 0 0; overflow-wrap: anywhere; font-weight: 700; }
+    .button:hover { background: var(--paper); color: var(--bg); }
+    .details {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+      align-items: start;
+      gap: clamp(2rem, 8vw, 7rem);
+      padding-block: clamp(3.5rem, 9vw, 8rem);
+    }
+    h2 {
+      margin-bottom: 1.4rem;
+      font-size: clamp(1.7rem, 4vw, 3rem);
+      line-height: 1.2;
+      letter-spacing: -.045em;
+    }
+    dl { margin: 0; }
+    dl div {
+      display: grid;
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+      gap: 1rem;
+      padding: .95rem 0;
+      border-top: 1px solid var(--line);
+    }
+    dt { color: var(--muted); }
+    dd { margin: 0; overflow-wrap: anywhere; }
+    .welcome {
+      padding: clamp(1.35rem, 4vw, 2.5rem);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--red);
+      background: #1c1518;
+    }
+    .welcome h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    label { display: block; margin-bottom: .4rem; color: var(--muted); }
+    .form-row { display: flex; flex-wrap: wrap; gap: .65rem; }
+    input {
+      flex: 1 1 8rem;
+      min-width: 0;
+      min-height: 3.25rem;
+      padding: .65rem .85rem;
+      border: 1px solid #816d73;
+      border-radius: .25rem;
+      background: var(--bg);
+      color: var(--paper);
+      font: inherit;
+    }
+    #greeting { margin: 1rem 0 0; overflow-wrap: anywhere; font-weight: 750; }
     #greeting:empty { margin: 0; }
+    .footer { border-top: 1px solid var(--line); color: var(--muted); }
+    .footer .wrap { flex-wrap: wrap; padding-block: 1rem; }
+    @media (max-width: 43rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .hero {
+        background-image: linear-gradient(90deg, #110e10e8, #110e103d),
+          url("assets/comedy-stage.png");
+        background-position: 63% center;
+      }
+      .details { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
+  <header class="header" id="top">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">ㅋ</span>(주)깔깔이</a>
+      <nav aria-label="주 메뉴">
+        <a href="#company">회사 소개</a>
+        <a href="#contact">문의</a>
+      </nav>
+    </div>
+  </header>
   <main>
-    <section aria-labelledby="company-title">
-      <h1 id="company-title">(주)깔깔이</h1>
-      <dl>
-        <div>
-          <dt>주사업분야</dt>
-          <dd class="business">배꼽빠지게 웃기</dd>
-        </div>
-        <div>
-          <dt>대표자</dt>
-          <dd>은가영</dd>
-        </div>
-        <div>
-          <dt>이메일</dt>
-          <dd><a href="mailto:eungayeong@naver.com">eungayeong@naver.com</a></dd>
-        </div>
-      </dl>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <p class="eyebrow" lang="en">COMEDY ENTERTAINMENT</p>
+        <h1 id="hero-title">배꼽 빠지게<br><span>웃겨드립니다.</span></h1>
+        <p class="hero-copy">코미디 엔터테인먼트, (주)깔깔이</p>
+        <a class="button" href="#contact">문의하기</a>
+      </div>
     </section>
-    <section class="welcome" aria-labelledby="welcome-title">
-      <h2 id="welcome-title">어서오세요</h2>
-      <form id="welcome-form">
-        <label for="name">이름</label>
-        <input id="name" autocomplete="name" required>
-        <button type="submit">인사 받기</button>
-      </form>
-      <p id="greeting" role="status"></p>
-    </section>
+    <div class="details wrap">
+      <section id="company" aria-labelledby="company-title">
+        <h2 id="company-title">회사 소개</h2>
+        <dl>
+          <div><dt>회사명</dt><dd>(주)깔깔이</dd></div>
+          <div><dt>주사업분야</dt><dd>배꼽빠지게 웃기</dd></div>
+          <div><dt>대표자</dt><dd>은가영</dd></div>
+          <div id="contact"><dt>이메일</dt><dd><a href="mailto:eungayeong@naver.com">eungayeong@naver.com</a></dd></div>
+        </dl>
+      </section>
+      <section class="welcome" aria-labelledby="welcome-title">
+        <h2 id="welcome-title">어서오세요</h2>
+        <form id="welcome-form">
+          <label for="name">이름</label>
+          <div class="form-row">
+            <input id="name" autocomplete="name" required>
+            <button class="button" type="submit">인사 받기</button>
+          </div>
+        </form>
+        <p id="greeting" role="status"></p>
+      </section>
+    </div>
   </main>
+  <footer class="footer">
+    <div class="wrap">
+      <span>© (주)깔깔이</span>
+      <a href="mailto:eungayeong@naver.com">이메일 문의</a>
+    </div>
+  </footer>
   <script>
     const form = document.querySelector('#welcome-form');
     const nameInput = document.querySelector('#name');
