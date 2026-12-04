@@ -6,13 +6,15 @@
   <title>자격증 학습 관리 | 은가영</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #110e10;
-      --panel: #1e1619;
-      --line: #564149;
-      --text: #f5eee4;
-      --muted: #d0bdc0;
-      --accent: #ff6a75;
+      color-scheme: light;
+      --bg: #faf9f5;
+      --panel: #f5f0e8;
+      --line: #e6dfd8;
+      --text: #141413;
+      --muted: #625a52;
+      --accent: #cc785c;
+      --accent-text: #893d2b;
+      --display: "Noto Serif KR", "Noto Serif CJK KR", Batang, AppleMyungjo, Georgia, serif;
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 system-ui, sans-serif; }
@@ -24,6 +26,7 @@
     main { padding-block: 2.5rem 4rem; }
     h1, h2, h3, p { margin: 0; }
     h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.15; letter-spacing: -.06em; }
+    h1, h2 { font-family: var(--display); font-weight: 400; }
     h2 { font-size: 1.35rem; }
     h3 { font-size: 1.1rem; overflow-wrap: anywhere; }
     p, .meta { color: var(--muted); }
@@ -32,23 +35,23 @@
     .grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1rem; align-items: start; }
     .panel { min-width: 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--line); border-radius: .75rem; background: var(--panel); }
     .panel h2 { margin-bottom: .7rem; }
-    .progress { color: var(--accent); font-size: clamp(2rem, 7vw, 3.5rem); font-weight: 880; line-height: 1.1; }
+    .progress { color: var(--accent-text); font-size: clamp(2rem, 7vw, 3.5rem); font-weight: 880; line-height: 1.1; }
     progress { width: 100%; height: .85rem; margin-block: .75rem; accent-color: var(--accent); }
     .section { margin-top: 1rem; }
     label { display: block; font-weight: 700; margin-top: .7rem; }
     input, button { font: inherit; }
-    input { width: 100%; min-width: 0; margin-top: .3rem; padding: .55rem .65rem; border-radius: .35rem; border: 1px solid #866c76; background: var(--bg); color: var(--text); }
-    button { padding: .45rem .8rem; border: 1px solid transparent; border-radius: .35rem; background: var(--accent); color: var(--bg); cursor: pointer; font-weight: 750; }
-    button.secondary { color: var(--text); background: transparent; border-color: #866c76; }
+    input { width: 100%; min-width: 0; margin-top: .3rem; padding: .55rem .65rem; border-radius: .35rem; border: 1px solid #907f70; background: var(--bg); color: var(--text); }
+    button { padding: .45rem .8rem; border: 1px solid transparent; border-radius: .35rem; background: var(--accent); color: var(--text); cursor: pointer; font-weight: 750; }
+    button.secondary { color: var(--text); background: transparent; border-color: #907f70; }
     button:hover { filter: brightness(1.15); }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
     .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
     .reviews, .records, .questions { padding: 0; margin: 0; list-style: none; }
     .reviews li, .questions li { display: flex; align-items: center; justify-content: space-between; gap: .7rem; padding-block: .6rem; border-top: 1px solid var(--line); }
     .records > li { padding-block: .9rem; border-top: 1px solid var(--line); }
     .record-head { display: flex; align-items: start; justify-content: space-between; gap: .7rem; }
     .questions { margin-top: .55rem; }
-    .status { margin-top: 1rem; color: var(--accent); }
+    .status { margin-top: 1rem; color: var(--accent-text); }
     .status:empty { margin: 0; }
     @media (max-width: 42rem) { .grid { grid-template-columns: 1fr; } }
   </style>

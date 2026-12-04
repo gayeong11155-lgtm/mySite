@@ -5,26 +5,29 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>채팅 | 은가영</title>
   <style>
-    :root { color-scheme: dark; }
+    :root {
+      color-scheme: light;
+      --display: "Noto Serif KR", "Noto Serif CJK KR", Batang, AppleMyungjo, Georgia, serif;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; background: #110e10; color: #f5eee4; font: 1rem/1.6 system-ui,sans-serif; }
+    body { margin: 0; background: #faf9f5; color: #141413; font: 1rem/1.6 system-ui,sans-serif; }
     main { width: min(100% - 2rem, 50rem); margin: 2rem auto; }
-    a { color: #ff7b83; }
-    h1 { margin-bottom: .5rem; }
+    a { color: #893d2b; }
+    h1 { margin-bottom: .5rem; font-family: var(--display); font-weight: 400; }
     p { margin-top: 0; }
     label { display: block; margin-top: .5rem; }
     select, textarea, button { font: inherit; }
-    select, textarea { width: 100%; padding: .65rem; border: 1px solid #816d73; border-radius: .25rem; background: #1c1518; }
+    select, textarea { width: 100%; padding: .65rem; border: 1px solid #907f70; border-radius: .25rem; background: #f5f0e8; }
     textarea { resize: vertical; }
-    button { margin-top: .5rem; padding: .6rem 1.2rem; border: 0; border-radius: .25rem; background: #ff434e; color: #110e10; font-weight: 800; cursor: pointer; }
+    button { margin-top: .5rem; padding: .6rem 1.2rem; border: 0; border-radius: .25rem; background: #cc785c; color: #141413; font-weight: 800; cursor: pointer; }
     button:disabled { opacity: .5; cursor: default; }
-    #messages { overflow: auto; min-height: 12rem; max-height: 50vh; padding: 1rem; list-style: none; border: 1px solid #49373b; }
-    #messages li { width: fit-content; max-width: 90%; margin-bottom: .6rem; padding: .45rem .8rem; border-radius: .5rem; background: #322329; }
-    #messages li.mine { margin-left: auto; background: #672932; }
+    #messages { overflow: auto; min-height: 12rem; max-height: 50vh; padding: 1rem; list-style: none; border: 1px solid #e6dfd8; }
+    #messages li { width: fit-content; max-width: 90%; margin-bottom: .6rem; padding: .45rem .8rem; border-radius: .5rem; background: #efe9de; }
+    #messages li.mine { margin-left: auto; background: #f2d6c8; }
     #messages li div { white-space: pre-wrap; overflow-wrap: anywhere; }
     #messages li strong { font-size: .875rem; }
-    #status { color: #ff9ba1; margin-top: .5rem; }
-    :focus-visible { outline: 2px solid #ff7b83; outline-offset: 3px; }
+    #status { color: #893d2b; margin-top: .5rem; }
+    :focus-visible { outline: 2px solid #893d2b; outline-offset: 3px; }
   </style>
   <script src="/chat-client.js" defer></script>
 </head>

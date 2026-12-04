@@ -3,126 +3,164 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10233f">
+  <meta name="theme-color" content="#faf9f5">
   <meta name="description" content="금융권 취업을 준비하는 은가영의 포트폴리오. 금융 현장 경험, 핵심 역량과 2027년 성장 계획을 소개합니다.">
   <title>은가영 | 금융 커리어 포트폴리오</title>
   <style>
     :root {
       color-scheme: light;
-      --navy: #10233f;
-      --ink: #142947;
-      --muted: #485d76;
-      --blue: #164fc0;
-      --teal: #006e63;
-      --line: #d2dfec;
-      --surface: #f2f7fc;
-      --white: #fff;
+      --canvas: #faf9f5;
+      --surface: #f5f0e8;
+      --card: #efe9de;
+      --line: #e6dfd8;
+      --ink: #141413;
+      --body: #3d3d3a;
+      --muted: #6c6a64;
+      --coral: #cc785c;
+      --coral-dark: #a9583e;
+      --dark: #181715;
+      --on-dark: #d9d4cb;
+      --display: "Noto Serif KR", "Noto Serif CJK KR", Batang, AppleMyungjo, Georgia, serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      background: var(--white);
-      color: var(--ink);
-      font: 1rem/1.7 system-ui, "Malgun Gothic", sans-serif;
+      background: var(--canvas);
+      color: var(--body);
+      font: 1rem/1.65 Inter, system-ui, "Malgun Gothic", sans-serif;
       word-break: keep-all;
     }
     a { color: inherit; text-underline-offset: .22em; }
-    a:hover { color: var(--blue); }
-    :focus-visible { outline: 3px solid #20729c; outline-offset: 4px; }
+    :focus-visible { outline: 3px solid var(--coral-dark); outline-offset: 4px; }
     h1, h2, h3, p, figure { margin: 0; }
+    h1, h2 { font-family: var(--display); font-weight: 400; color: var(--ink); }
     img { display: block; max-width: 100%; height: auto; }
-    .wrap { width: min(74rem, 100% - 3rem); margin-inline: auto; }
+    .wrap { width: min(75rem, 100% - 3rem); margin-inline: auto; }
     header { border-bottom: 1px solid var(--line); }
     header .wrap, footer .wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: .8rem 1.5rem;
-      padding-block: .85rem;
+      gap: .6rem 1.5rem;
+      min-height: 4rem;
     }
-    .brand { font-size: 1.3rem; font-weight: 850; text-decoration: none; white-space: nowrap; }
-    nav { display: flex; flex-wrap: wrap; gap: .35rem clamp(.75rem, 2.5vw, 1.6rem); }
-    nav a { padding-block: .3rem; font-weight: 650; text-decoration: none; white-space: nowrap; }
-    .hero { background: var(--navy); color: var(--white); }
-    .hero .wrap {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-      align-items: center;
-      gap: clamp(1.5rem, 5vw, 4.5rem);
-      padding-block: clamp(3rem, 8vw, 7rem);
+    .brand {
+      color: var(--ink);
+      font: 400 1.6rem/1.2 var(--display);
+      text-decoration: none;
+      white-space: nowrap;
     }
-    .role { color: #9fdacb; font-weight: 800; }
-    h1 {
-      margin: .2rem 0 .75rem;
-      font-size: clamp(3.7rem, 9vw, 7rem);
-      line-height: 1;
-      letter-spacing: -.09em;
-    }
-    .hero-copy { max-width: 27rem; color: #dce8f6; font-size: clamp(1.12rem, 2.3vw, 1.42rem); }
-    .hero figure {
-      overflow: hidden;
-      border: 1px solid #7d98b3;
-      border-radius: .75rem;
-      background: var(--white);
-      box-shadow: 0 1rem 3rem #07142670;
-    }
-    .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.6rem; }
-    .button {
+    nav { display: flex; flex-wrap: wrap; gap: 0 clamp(.75rem, 2.5vw, 1.75rem); }
+    nav a {
       display: inline-flex;
       align-items: center;
-      min-height: 2.85rem;
-      padding: .5rem .95rem;
-      border: 1px solid transparent;
-      border-radius: .35rem;
-      background: #a8e3d5;
-      color: var(--navy);
-      font-weight: 780;
+      min-height: 2.75rem;
+      font-size: .9rem;
+      font-weight: 550;
       text-decoration: none;
+      white-space: nowrap;
     }
-    .button:hover { background: #e0faf3; color: var(--navy); }
-    .button.secondary { background: transparent; border-color: #829abb; color: var(--white); }
-    .button.secondary:hover { background: #273e5e; }
-    section { padding-block: clamp(2.75rem, 7vw, 5.75rem); }
-    section.hero { padding-block: 0; }
-    .section-title {
-      margin-bottom: 1.25rem;
-      font-size: clamp(1.8rem, 4vw, 3rem);
-      line-height: 1.15;
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.03fr);
+      align-items: center;
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+    .role { margin-bottom: .8rem; color: var(--muted); font-weight: 650; }
+    h1 {
+      margin-bottom: 1rem;
+      font-size: clamp(2.35rem, 4.7vw, 4rem);
+      line-height: 1.13;
       letter-spacing: -.055em;
     }
-    .intro { max-width: 54rem; margin-bottom: 1.35rem; font-size: 1.13rem; }
-    .credentials { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; list-style: none; }
-    .credentials li {
-      padding: .3rem .75rem;
+    h1 span { display: block; }
+    .hero-copy { max-width: 31rem; font-size: clamp(1rem, 1.6vw, 1.2rem); }
+    .hero figure {
+      overflow: hidden;
       border: 1px solid var(--line);
       border-radius: 1rem;
       background: var(--surface);
-      font-size: .93rem;
-      font-weight: 700;
+      padding: clamp(.4rem, 1.4vw, 1rem);
     }
-    .experience { background: var(--surface); border-block: 1px solid var(--line); }
+    .hero img { border-radius: .5rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.5rem; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: .55rem 1.15rem;
+      border: 1px solid transparent;
+      border-radius: .5rem;
+      background: var(--coral);
+      color: var(--ink);
+      font-size: .94rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .button:active { background: var(--coral-dark); color: var(--canvas); }
+    .button.secondary { background: var(--canvas); border-color: var(--line); }
+    section { padding-block: clamp(3rem, 8vw, 6rem); }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -.045em;
+    }
+    .about { border-top: 1px solid var(--line); }
+    .about .wrap { display: grid; grid-template-columns: minmax(0, .55fr) minmax(0, 1.45fr); gap: 1rem 3rem; }
+    .intro { max-width: 48rem; margin-bottom: 1.25rem; font-size: 1.13rem; }
+    .credentials { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; margin: 0; list-style: none; }
+    .credentials li {
+      padding: .3rem .8rem;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: .9rem;
+      font-weight: 550;
+    }
+    .experience { background: var(--surface); }
     .timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
-    .timeline article { border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: .6rem; background: var(--white); padding: clamp(1rem, 3vw, 1.5rem); }
-    h3 { font-size: 1.2rem; line-height: 1.4; letter-spacing: -.025em; }
-    .meta { margin: .35rem 0 .8rem; color: var(--teal); font-size: .93rem; font-weight: 750; }
-    .timeline article > p:last-child, .vision p, .goals dd { color: var(--muted); }
-    .vision-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: start; gap: clamp(1.5rem, 5vw, 3.75rem); }
+    .timeline article { border-radius: .75rem; background: var(--card); padding: clamp(1.2rem, 3vw, 2rem); }
+    h3 { color: var(--ink); font-size: 1.2rem; line-height: 1.4; font-weight: 650; }
+    .meta { margin: .45rem 0 1rem; color: var(--muted); font-size: .9rem; font-weight: 550; }
+    .vision-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+      align-items: center;
+      gap: clamp(1.5rem, 5vw, 3.75rem);
+      padding: clamp(1.3rem, 4vw, 3rem);
+      background: var(--dark);
+      color: var(--on-dark);
+      border-radius: .75rem;
+    }
+    .vision .section-title { margin-bottom: 1rem; color: var(--canvas); }
     .goals { margin: 1.25rem 0 0; }
-    .goals div { padding-block: .7rem; border-top: 1px solid var(--line); }
-    .goals dt { margin-bottom: .15rem; font-weight: 850; }
+    .goals div { padding-block: .7rem; border-top: 1px solid #514b45; }
+    .goals dt { margin-bottom: .15rem; color: var(--canvas); font-weight: 650; }
     .goals dd { margin: 0; }
-    .vision figure { border: 1px solid var(--line); border-radius: .65rem; overflow: hidden; }
-    footer { border-top: 1px solid var(--line); background: var(--surface); }
-    footer .wrap { flex-wrap: wrap; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: .65rem 1.2rem; overflow-wrap: anywhere; }
-    @media (max-width: 52rem) {
-      .hero .wrap, .vision-grid { grid-template-columns: 1fr; }
-      .timeline { grid-template-columns: 1fr; }
+    .vision figure { overflow: hidden; border-radius: .75rem; }
+    .contact { padding-top: 0; }
+    .contact .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: clamp(1.4rem, 4vw, 2.75rem);
+      background: var(--coral);
+      color: var(--ink);
+      border-radius: .75rem;
+    }
+    .contact h2 { margin-bottom: .35rem; font-size: clamp(1.7rem, 3vw, 2.25rem); }
+    footer { padding-block: 1rem; background: var(--dark); color: var(--on-dark); }
+    @media (max-width: 63rem) {
+      .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 48rem) {
+      .hero .wrap, .about .wrap, .vision-grid, .timeline { grid-template-columns: 1fr; }
     }
     @media (max-width: 38rem) {
       .wrap { width: calc(100% - 2rem); }
-      header .wrap { align-items: flex-start; flex-direction: column; gap: .15rem; }
-      nav a { font-size: .92rem; }
+      header .wrap { align-items: flex-start; flex-direction: column; gap: .15rem; padding-top: .65rem; }
     }
   </style>
 </head>
@@ -143,9 +181,9 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
         <div>
-          <p class="role">은행 · 정책금융 · 금융사무</p>
-          <h1 id="hero-title">은가영</h1>
-          <p class="hero-copy">고객에게 낯선 금융을 쉽게 설명하고, 정확한 업무 처리로 신뢰를 쌓는 금융인이 되고자 합니다.</p>
+          <p class="role">은가영 · 금융 커리어 포트폴리오</p>
+          <h1 id="hero-title">낯선 금융은 쉽게, <span>맡은 일은 정확하게.</span></h1>
+          <p class="hero-copy">은행·정책금융·금융사무 분야에서 고객에게 이해하기 쉬운 금융서비스를 제공하고 싶습니다.</p>
           <div class="actions">
             <a class="button" href="#experience">금융 경험 보기</a>
             <a class="button secondary" href="#vision">2027 성장 계획</a>
@@ -158,15 +196,17 @@
         </figure>
       </div>
     </section>
-    <section id="about">
+    <section id="about" class="about">
       <div class="wrap">
         <h2 class="section-title">소개</h2>
-        <p class="intro">경영학을 전공하고 금융권 취업을 준비하고 있습니다. 한국주택금융공사와 IBK기업은행에서 우수 인턴으로 선정됐습니다. 고객 상담과 금융사무 경험을 바탕으로, 기업금융과 리스크관리까지 전문성을 넓히고 싶습니다.</p>
-        <ul class="credentials" aria-label="자격 및 어학">
-          <li>투자자산운용사</li>
-          <li>ADsP</li>
-          <li>TOEIC Speaking 150점(IH)</li>
-        </ul>
+        <div>
+          <p class="intro">경영학을 전공하고 금융권 취업을 준비하고 있습니다. 한국주택금융공사와 IBK기업은행에서 우수 인턴으로 선정됐습니다. 고객 상담과 금융사무 경험을 바탕으로, 기업금융과 리스크관리까지 전문성을 넓히고 싶습니다.</p>
+          <ul class="credentials" aria-label="자격 및 어학">
+            <li>투자자산운용사</li>
+            <li>ADsP</li>
+            <li>TOEIC Speaking 150점(IH)</li>
+          </ul>
+        </div>
       </div>
     </section>
     <section id="experience" class="experience">
@@ -207,14 +247,20 @@
         </figure>
       </div>
     </section>
+    <section class="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div>
+          <h2 id="contact-title">연락하기</h2>
+          <a href="mailto:eungayeong@naver.com">eungayeong@naver.com</a>
+        </div>
+        <a class="button secondary" href="/contact">메시지 보내기</a>
+      </div>
+    </section>
   </main>
   <footer>
     <div class="wrap">
       <span>© 은가영</span>
-      <div class="footer-links">
-        <a href="mailto:eungayeong@naver.com">eungayeong@naver.com</a>
-        <a href="/ceo">채팅 관리</a>
-      </div>
+      <a href="/ceo">채팅 관리</a>
     </div>
   </footer>
 </body>
